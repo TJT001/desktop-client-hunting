@@ -1,7 +1,5 @@
 # desktop-client-hunting
 
-本地客户端漏洞挖掘技能，使用 deepseek 4.1 flash，高中低严重都挖到过。
-
 ## 这是什么
 
 一个面向桌面客户端的漏洞挖掘方法论技能（Agent Skill），覆盖：
