@@ -5,6 +5,13 @@
 
 ## 0. 工具分工
 
+**优先级：外接 MCP > 已安装的 Python 包 > 命令行工具 > GUI / 现写脚本。**
+
+- **MCP 优先**：能用 OpenArk（`ps_*`/`mem_*`/`net_*`）、IDA（`idalib_*`）、x64dbg/WinDbg 就先用，别手动 GUI 点或另找轮子。
+- **Python 包其次**：已装的 `frida`、`pefile`、`lief`、`capstone`、`keystone`、`unicorn`、`pyelftools`、`requests` 等直接 import；先 `pip list` 确认，别重复造。
+- **CLI 再其次**：rabin2/asar/curl/cdb/procdump 等系统或本地工具。
+- **GUI / 自写脚本兜底**：前几层不可用（MCP 没接、包没装）才降级；降级时说明原因，别默默换成手搓。
+
 | 工具 | 用途 | 典型入口 |
 |---|---|---|
 | PowerShell / cmd | 进程、模块、端口、注册表、文件枚举 | 主战 |

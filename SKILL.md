@@ -139,7 +139,11 @@ description: |
 
 ## 8. 动态验证
 
-细节见 `references/dynamic-verification.md`；Windows 工具命令见 `references/windows-toolchain.md`。这里只留顺序：
+细节见 `references/dynamic-verification.md`；Windows 工具命令见 `references/windows-toolchain.md`。
+
+**工具优先级**：外接 MCP（OpenArk / IDA / x64dbg / WinDbg）> 已安装的 Python 包（frida / pefile / lief / capstone 等）> 命令行工具 > GUI 或现写脚本。能用现成的不手搓，降级时说明原因。
+
+这里只留顺序：
 
 1. **认进程、认模块，不认文件夹**：先用 OpenArk（`ps_list` / `ps_module_list` / `ps_tree`）或 Tasklist / Process Explorer 枚举主进程**实际加载的模块清单**，以加载情况为准定攻击面（解析器、网络栈、序列化库都在里面）；安装目录里躺着但没被加载的 DLL 一律不挖，除非动态确认了加载路径。子进程（renderer/gpu/utility）单独列模块，分别认边界。
 2. 开调试（**本地研究用，不作为漏洞**）：Chromium `--remote-debugging-port`、Electron `--inspect`、WebView2 环境变量
@@ -202,7 +206,7 @@ description: |
 - [ ] 有没有把本地/MITM/调试端口当外部漏洞？
 - [ ] 本地发现是否跨了权限边界（提权/沙箱逃逸）？
 - [ ] 是否逆向/反编译/动态验证过真实调用链？
-- [ ] Windows 工具链（OpenArk/IDA/rabin2/asar/frida/cdb/procdump/Ghidra）是否用上？
+- [ ] Windows 工具链是否用上，且优先用 MCP / 已装 Python 包而不是手搓？
 - [ ] 测试环境是否私有？测完是否恢复？
 - [ ] 报告是否标了“已确认/未确认”？
 
