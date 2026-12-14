@@ -197,10 +197,10 @@ Headless：
 
 1. **模块梳理先行**：先枚举主进程及各子进程（renderer/gpu/utility）**实际加载的模块清单**，以它定攻击面。OpenArk MCP：`ps_list` → `ps_module_list`（每个目标进程各拉一次，按 name/company/描述过滤出非系统模块）；或 PowerShell `Get-Process <name> | % { $_.Modules }`。安装目录里存在但**未加载**的 DLL 不纳入挖掘；只有确认了动态加载路径（更新、插件、延迟加载）才补进列表。
 2. **Recon**：进程/模块/端口/协议/文件类型；OpenArk 或 PowerShell。
-2. **Static**：`rabin2` 看导入/字符串 → `asar` 解 Electron → Ghidra/IDA 反编译关键函数。
-3. **Dynamic**：frida 追参数/返回值 → cdb/x64dbg 下断 → procdump 抓崩溃。
-4. **Network**：curl 打本地端口 → Python 起回环日志 → 确认请求真的到达。
-5. **Evidence**：日志、截图、dump、函数/行号、响应；测完清理。
+3. **Static**：`rabin2` 看导入/字符串 → `asar` 解 Electron → Ghidra/IDA 反编译关键函数。
+4. **Dynamic**：frida 追参数/返回值 → cdb/x64dbg 下断 → procdump 抓崩溃。
+5. **Network**：curl 打本地端口 → Python 起回环日志 → 确认请求真的到达。
+6. **Evidence**：日志、截图、dump、函数/行号、响应；测完清理。
 
 ## 10. 注意
 
